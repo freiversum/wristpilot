@@ -12,7 +12,10 @@ All notable changes to this project are documented in this file. The format is b
   `TEXT_MESSAGE` to the public group, with name, avatar and country from the Zwift profile.
   Tretlager's voice chat uses it.
 - Bridge: action `0x82` "Dictate chat message" without a keyboard equivalent; a shell handles it
-  through `Engine.handlers` (Tretlager starts its voice chat). The watch app has no tile for it yet.
+  through `Engine.handlers` (Tretlager starts its voice chat).
+- Watch app: optional **Dictate** tile (microphone) on the Actions page, sends action `0x82` to
+  start Tretlager's voice chat. Off by default; menu: *Dictate tile*. With it the Actions page has
+  eleven tiles (rows of four, the last row centred) on watches and Edge.
 
 ## [0.4.0] - 2026-11-25
 

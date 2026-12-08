@@ -270,7 +270,7 @@ class MainDelegate extends WatchUi.InputDelegate {
             } else if (k == WatchUi.KEY_DOWN) {
                 view.moveSelection(1);
             } else if (k == WatchUi.KEY_ENTER) {
-                rm.send(Actions.ACTION_TILES[view.selected]);
+                rm.send(Actions.actionTiles()[view.selected]);
             } else {
                 view.setPage(Settings.PAGE_RIDE);
             }
@@ -334,7 +334,7 @@ class MainDelegate extends WatchUi.InputDelegate {
             } else if (k == WatchUi.KEY_DOWN) {
                 view.moveSelection(1);
             } else if (k == WatchUi.KEY_ENTER || k == WatchUi.KEY_START) {
-                rm.send(Actions.ACTION_TILES[view.selected]);
+                rm.send(Actions.actionTiles()[view.selected]);
             } else {
                 view.setPage(page + 1);
             }
@@ -446,7 +446,7 @@ class MainDelegate extends WatchUi.InputDelegate {
             var i = view.tileAt(xy[0], xy[1]);
             if (i >= 0) {
                 view.selected = i;
-                $.gRemote.send(Actions.ACTION_TILES[i]);
+                $.gRemote.send(Actions.actionTiles()[i]);
             }
         } else if (page == Settings.PAGE_WORKOUT) {
             var a = view.workoutActionAt(xy[0], xy[1]);

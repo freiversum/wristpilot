@@ -21,6 +21,9 @@ function openSettingsMenu(view) {
     menu.addItem(new WatchUi.ToggleMenuItem(Rez.Strings.SetJunctionVibe,
         { :enabled => Rez.Strings.On, :disabled => Rez.Strings.Off },
         :junctionVibe, Settings.get(Settings.KEY_JUNCTION_VIBE, true) == true, null));
+    menu.addItem(new WatchUi.ToggleMenuItem(Rez.Strings.MenuDictate,
+        { :enabled => Rez.Strings.On, :disabled => Rez.Strings.Off },
+        :dictate, Settings.dictateOn(), null));
     menu.addItem(new WatchUi.MenuItem(Rez.Strings.MenuStartPage,
         Settings.pageName(Settings.startPage()), :startPage, null));
     menu.addItem(new WatchUi.MenuItem(Rez.Strings.MenuGoRide, null, :goRide, null));
@@ -51,6 +54,9 @@ class SettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
             Settings.setVibration((item as WatchUi.ToggleMenuItem).isEnabled());
         } else if (id == :junctionVibe) {
             Settings.setJunctionVibration((item as WatchUi.ToggleMenuItem).isEnabled());
+        } else if (id == :dictate) {
+            Settings.setDictate((item as WatchUi.ToggleMenuItem).isEnabled());
+            view.clampSelection();
         } else if (id == :race) {
             var r = (Settings.race() + 1) % Settings.RACE_COUNT;
             Settings.setRace(r);

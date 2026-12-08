@@ -52,7 +52,7 @@ the same time, so the app sticks to one.
 |---|---|
 | Connect | shown whenever no bridge is connected |
 | 1 Ride | left, right, Ride On, power-up; state dot at the top; junction indicator with the Companion link |
-| 2 Actions | 8 tiles: elbow flick, wave, Nice, Hammer Time, bell, photo, camera, HUD |
+| 2 Actions | 10 tiles: elbow flick, wave, Nice, Hammer Time, bell, photo, camera, HUD, lane left, lane right; optional 11th tile *Dictate* (menu) |
 | 3 Workout | easier, harder, skip interval |
 
 Change pages by **swiping down** (Ride -> Actions -> Workout -> Ride). On Actions and Workout,
@@ -166,9 +166,16 @@ U-turn, More); tap them. Edge devices have no vibration motor and beep instead.
 
 Exit app (first, so it is quick to reach) · ride page (normal / race: power-up / race: + Ride On /
 party) ·
-turn protection (press twice / hold / off) · vibration / tone on/off · vibrate at junctions · start
-page (Ride/Actions/Workout) · go to Ride/Actions/Workout · choose device · reconnect · bridge (info
+turn protection (press twice / hold / off) · vibration / tone on/off · vibrate at junctions · dictate
+tile (off by default) · start page (Ride/Actions/Workout) · go to Ride/Actions/Workout · choose device · reconnect · bridge (info
 text of the bridge).
+
+### Dictate tile (optional)
+
+The menu item *Dictate tile* adds a microphone tile to the end of the Actions page. It sends
+action `0x82` (value 1), which has no keyboard equivalent: the bridge passes it to its shell, and
+Tretlager starts its voice chat (a spoken sentence goes to the nearby chat in Zwift). Without such a
+shell the bridge has nothing to do with it, so the tile is off by default.
 
 ### Feedback
 

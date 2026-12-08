@@ -708,7 +708,7 @@ class MainView extends WatchUi.View {
         var t = (46 * s).toNumber();
         var g = (6 * s).toNumber();
         var y0 = (60 * s).toNumber();
-        var n = Actions.ACTION_TILES.size();
+        var n = Actions.actionTiles().size();
         var col = i % 4;
         var row = i / 4;
         var inRow = (row == (n - 1) / 4) ? n - row * 4 : 4;
@@ -718,7 +718,8 @@ class MainView extends WatchUi.View {
 
     function drawActions(dc) {
         drawTitle(dc, Rez.Strings.PageActions);
-        var tiles = Actions.ACTION_TILES;
+        clampSelection();
+        var tiles = Actions.actionTiles();
         for (var i = 0; i < tiles.size(); i++) {
             var info = Actions.info(tiles[i]);
             var r = tileRect(i);
@@ -742,7 +743,7 @@ class MainView extends WatchUi.View {
     }
 
     function tileAt(x, y) {
-        for (var i = 0; i < Actions.ACTION_TILES.size(); i++) {
+        for (var i = 0; i < Actions.actionTiles().size(); i++) {
             var r = tileRect(i);
             if (x >= r[0] && x < r[0] + r[2] && y >= r[1] && y < r[1] + r[2]) {
                 return i;
@@ -751,8 +752,15 @@ class MainView extends WatchUi.View {
         return -1;
     }
 
+    // Keep the selection on an existing tile after the tile list got shorter.
+    function clampSelection() {
+        if (selected >= Actions.actionTiles().size()) {
+            selected = 0;
+        }
+    }
+
     function moveSelection(delta) {
-        var n = Actions.ACTION_TILES.size();
+        var n = Actions.actionTiles().size();
         selected = (selected + delta + n) % n;
         WatchUi.requestUpdate();
     }

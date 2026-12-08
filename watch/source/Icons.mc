@@ -80,6 +80,12 @@ module Icons {
             dc.fillRectangle(x - 0.75 * r, y - 0.45 * r, 0.6 * r, 0.25 * r);
             dc.fillRectangle(x + 0.25 * r, y - 0.45 * r, 0.5 * r, 0.25 * r);
             dc.fillRectangle(x - 0.75 * r, y + 0.25 * r, 1.5 * r, 0.2 * r);
+        } else if (sym == :mic) {
+            // microphone: capsule, U-shaped holder, stem and foot
+            dc.fillRoundedRectangle(x - 0.3 * r, y - r, 0.6 * r, 1.25 * r, 0.3 * r);
+            dc.drawArc(x, y - 0.05 * r, 0.55 * r, Graphics.ARC_CLOCKWISE, 180, 0);
+            dc.drawLine(x, y + 0.5 * r, x, y + 0.85 * r);
+            dc.drawLine(x - 0.45 * r, y + 0.9 * r, x + 0.45 * r, y + 0.9 * r);
         } else if (sym == :minus) {
             dc.fillRectangle(x - 0.8 * r, y - 0.18 * r, 1.6 * r, 0.36 * r);
         } else if (sym == :more) {

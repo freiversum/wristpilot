@@ -67,6 +67,7 @@ module Protocol {
     const ACT_POWERUP       = 0x50;
     const ACT_BELL          = 0x80;
     const ACT_LANE          = 0x81; // lane change through the bridge's virtual steering device
+    const ACT_DICTATE       = 0x82; // dictate a chat message (handled by a shell such as Tretlager)
 
     // Values
     const VAL_PRESS        = 0x01;

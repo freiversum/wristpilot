@@ -108,5 +108,7 @@
     <string id="LblParty">PARTY</string>
     <string id="ActLaneLeft">Lane left</string>
     <string id="ActLaneRight">Lane right</string>
+    <string id="ActDictate">Dictate</string>
+    <string id="MenuDictate">Dictate tile</string>
     <string id="Res7">Steering not paired in Zwift</string>
 </strings>

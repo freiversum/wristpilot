@@ -35,10 +35,17 @@ module Actions {
     const SKIP     = 16;
     const LANE_L   = 17;    // lane change left (race page, Actions page)
     const LANE_R   = 18;
+    const DICTATE  = 19;    // start the shell's voice chat (optional tile, menu "Dictate tile")
     const MORE     = 99;    // Edge: "more" tile, opens the Actions page (not sent to the bridge)
 
-    // Tiles of the "Actions" page, in display order (two rows of four).
+    // Tiles of the "Actions" page, in display order (rows of four).
     const ACTION_TILES = [ELBOW, WAVE, NICE, HAMMER, BELL, PHOTO, CAMERA, HUD, LANE_L, LANE_R];
+    const ACTION_TILES_DICTATE = [ELBOW, WAVE, NICE, HAMMER, BELL, PHOTO, CAMERA, HUD, LANE_L, LANE_R, DICTATE];
+
+    // Tiles shown right now: the Dictate tile only when switched on in the menu.
+    function actionTiles() as Array<Number> {
+        return (Settings.dictateOn() ? ACTION_TILES_DICTATE : ACTION_TILES) as Array<Number>;
+    }
 
     // [bridge action id, value, label resource, colour, icon symbol]
     function info(a) {
@@ -62,6 +69,7 @@ module Actions {
             case SKIP:     return [Protocol.ACT_SKIP_INTERVAL, Protocol.VAL_PRESS, Rez.Strings.ActSkip, COLOR_WHITE, :skip];
             case LANE_L:   return [Protocol.ACT_LANE, Protocol.LANE_LEFT, Rez.Strings.ActLaneLeft, COLOR_CYAN, :laneLeft];
             case LANE_R:   return [Protocol.ACT_LANE, Protocol.LANE_RIGHT, Rez.Strings.ActLaneRight, COLOR_CYAN, :laneRight];
+            case DICTATE:  return [Protocol.ACT_DICTATE, Protocol.VAL_PRESS, Rez.Strings.ActDictate, COLOR_GREEN, :mic];
         }
         return null;
     }

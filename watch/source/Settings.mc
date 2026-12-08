@@ -10,6 +10,7 @@ module Settings {
     const KEY_START_PAGE = "startPage";
     const KEY_RACE = "race";
     const KEY_GUARD = "guard";
+    const KEY_DICTATE = "dictate";
 
     const PAGE_RIDE = 0;
     const PAGE_ACTIONS = 1;
@@ -132,5 +133,15 @@ module Settings {
             return Rez.Strings.GuardHold;
         }
         return Rez.Strings.Off;
+    }
+
+    // Dictate tile on the Actions page: off by default, it only does something with a shell
+    // that handles the action (Tretlager's voice chat).
+    function dictateOn() {
+        return get(KEY_DICTATE, false) == true;
+    }
+
+    function setDictate(on) {
+        set(KEY_DICTATE, on);
     }
 }
