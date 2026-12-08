@@ -81,3 +81,30 @@ def test_hash_reference():
         n = seed % 11
         rot = ((seed << n) | (seed >> (32 - n))) & 0xFFFFFFFF if n else seed
         assert steering.sterzo_hash(seed) == ((seed + 0x16FA5717) & 0xFFFFFFFF) ^ rot
+
+
+def _recorded_publish(loopback):
+    from wristpilot_bridge.announce import AvahiAnnouncer
+    calls = []
+
+    async def fake_call(path, interface, member, signature="", body=None):
+        calls.append((member, body))
+        return ["/group"] if member == "EntryGroupNew" else []
+
+    a = AvahiAnnouncer(loopback=loopback)
+    a._call = fake_call
+    asyncio.run(a.publish("STERZO SMART 5C91", "_wahoo-fitness-tnp._tcp", 36880, {"k": "v"}))
+    return calls
+
+
+def test_loopback_announcement_points_to_127_0_0_1():
+    calls = _recorded_publish(True)
+    assert ("AddAddress", [-1, 0, 16, "wristpilot-36880.local", "127.0.0.1"]) in calls
+    service = next(body for member, body in calls if member == "AddService")
+    assert service[6] == "wristpilot-36880.local"
+
+
+def test_default_announcement_uses_lan_host():
+    calls = _recorded_publish(False)
+    assert not any(member == "AddAddress" for member, _ in calls)
+    assert next(body for member, body in calls if member == "AddService")[6] == ""

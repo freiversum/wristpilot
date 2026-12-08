@@ -16,6 +16,10 @@ All notable changes to this project are documented in this file. The format is b
 - Watch app: optional **Dictate** tile (microphone) on the Actions page, sends action `0x82` to
   start Tretlager's voice chat. Off by default; menu: *Dictate tile*. With it the Actions page has
   eleven tiles (rows of four, the last row centred) on watches and Edge.
+- Bridge: `BridgeRunner(steering_loopback=True)` announces the virtual Sterzo under its own host
+  name with 127.0.0.1 (Linux, Avahi), like Tretlager's sensor bridge announces trainer and heart
+  rate. Zwift takes one address for all DIRCON devices; with the Sterzo on the LAN address and the
+  sensors on 127.0.0.1 it picked the LAN address and could not reach Tretlager's sensors.
 
 ## [0.4.0] - 2026-11-25
 
