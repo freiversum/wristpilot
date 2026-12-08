@@ -108,3 +108,34 @@ def test_default_announcement_uses_lan_host():
     calls = _recorded_publish(False)
     assert not any(member == "AddAddress" for member, _ in calls)
     assert next(body for member, body in calls if member == "AddService")[6] == ""
+
+
+def test_runner_switches_sterzo_announcement_at_runtime(monkeypatch):
+    from wristpilot_bridge import runner as runner_mod
+
+    made = []
+
+    class FakeAnnouncer:
+        def __init__(self, loopback):
+            self.loopback = loopback
+            made.append(self)
+
+        async def publish(self, *args):
+            pass
+
+        async def withdraw(self):
+            pass
+
+    monkeypatch.setattr(runner_mod, "default_announcer", lambda loopback=False: FakeAnnouncer(loopback))
+    r = runner_mod.BridgeRunner(Config(steering=True, steering_port=0), steering_loopback=True)
+
+    async def scenario():
+        r.loop, r.running = asyncio.get_running_loop(), True
+        await r._apply_steering()
+        assert r.set_steering_loopback(True) is None          # unchanged: nothing to do
+        r.steering_loopback = False                           # what set_steering_loopback sets
+        await r._reannounce_steering()
+        await r.steering.stop()
+
+    asyncio.run(scenario())
+    assert [a.loopback for a in made] == [True, False]

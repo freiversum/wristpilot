@@ -20,6 +20,8 @@ All notable changes to this project are documented in this file. The format is b
   name with 127.0.0.1 (Linux, Avahi), like Tretlager's sensor bridge announces trainer and heart
   rate. Zwift takes one address for all DIRCON devices; with the Sterzo on the LAN address and the
   sensors on 127.0.0.1 it picked the LAN address and could not reach Tretlager's sensors.
+  `BridgeRunner.set_steering_loopback()` switches it at runtime and announces a running Sterzo
+  again.
 
 ## [0.4.0] - 2026-11-25
 
