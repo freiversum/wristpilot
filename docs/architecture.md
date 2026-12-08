@@ -144,6 +144,9 @@ service.**
    junction and social actions (received Ride Ons) and forwards them as `[0x04, ...]` to the watch.
 6. Turns (left 1010, straight 1011, right 1012), U-turn, Ride On, power-up, emotes, photo, video,
    camera and HUD go to the game as Companion commands. Workout keys stay on the keyboard.
+7. Chat messages (`chat()`, used by Tretlager's voice chat) go out as command type 25
+   `SOCIAL_PLAYER_ACTION` with a `SocialPlayerAction` (type `TEXT_MESSAGE`, group `GLOBAL`,
+   recipient 0, sender's name, avatar and country from `/api/profiles/me`), like Sauce for Zwift.
 
 The Windows program signs in through the browser (Zwift's launcher sign-in; the user pastes the
 redirect address) and stores the token with DPAPI. Tretlager hands in the token from its own

@@ -6,6 +6,14 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Added
+- Bridge: chat messages to the riders nearby over the Companion link (`CompanionLink.chat()`,
+  `BridgeRunner.send_chat()`), as Sauce for Zwift sends them: `SOCIAL_PLAYER_ACTION` with a
+  `TEXT_MESSAGE` to the public group, with name, avatar and country from the Zwift profile.
+  Tretlager's voice chat uses it.
+- Bridge: action `0x82` "Dictate chat message" without a keyboard equivalent; a shell handles it
+  through `Engine.handlers` (Tretlager starts its voice chat). The watch app has no tile for it yet.
+
 ## [0.4.0] - 2026-11-25
 
 ### Added

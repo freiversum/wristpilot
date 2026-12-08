@@ -109,9 +109,9 @@ class FakeApi:
     def __init__(self):
         self.registered = []
 
-    def athlete_id(self, token):
+    def profile(self, token):
         assert token == "token"
-        return 1234
+        return {"id": 1234, "firstName": "Ada", "lastName": "L.", "imageSrc": "", "countryCode": 276}
 
     def register_phone(self, token, address, port):
         self.registered.append((address, port))
@@ -160,6 +160,24 @@ async def test_fake_game_pairs_receives_state_and_commands():
                 break
         turn = pb.decode(f[2][0])
         assert (pb.first(turn, 2), pb.first(turn, 10)) == (22, 1010)
+
+        # chat message: SOCIAL_PLAYER_ACTION with a TEXT_MESSAGE to the public group
+        assert await l.chat("  Danke fürs   Ziehen ")
+        while True:
+            f = await asyncio.wait_for(read_frame(reader), 3)
+            if 2 in f:
+                break
+        c = pb.decode(f[2][0])
+        social = pb.decode(pb.first(c, 11))
+        assert pb.first(c, 2) == 25
+        assert (pb.first(social, 1), pb.first(social, 2, 0), pb.first(social, 3), pb.first(social, 10)) == (1234, 0, 1, 1)
+        assert (pb.text(social, 4), pb.text(social, 6), pb.first(social, 8)) == ("Ada", "Danke fürs Ziehen", 276)
+
+        # actions a shell handles itself
+        seen = []
+        e.handlers[actions.DICTATE] = lambda v: seen.append(v) or True
+        ack = await e.handle_write(bytes((7, actions.DICTATE, 1)))
+        assert ack[2] == Result.OK and seen == [1]
 
         # workout keys have no Companion command: keyboard path (Zwift not running here)
         ack = await e.handle_write(bytes((6, actions.HARDER, 1)))
@@ -214,3 +232,10 @@ def test_capture_file_and_dump_tool(tmp_path):
     assert "INTERSECTION_AHEAD: 1" in out and "action button 1010: 1" in out
     assert f"social type {cp.RIDE_ON_SOCIAL}: 1" in out
     assert "'TURN LEFT': 1" in out and "Enabled values seen: [0, 1]" in out
+
+
+def test_chat_text_one_line_cut_at_word():
+    assert cp.chat_text("a\n b") == "a b"
+    long = "wort " * 60
+    out = cp.chat_text(long, 20)
+    assert len(out) <= 20 and out.endswith("wort")

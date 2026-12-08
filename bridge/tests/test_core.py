@@ -29,8 +29,8 @@ def test_command_roundtrip():
 
 def test_every_action_has_a_known_key():
     for a in actions.ACTIONS:
-        if a.id == actions.LANE:
-            assert a.key == ""   # steering goes through the virtual Sterzo, not the keyboard
+        if a.id in (actions.LANE, actions.DICTATE):
+            assert a.key == ""   # virtual Sterzo or a handler of the shell, not the keyboard
             continue
         assert a.key == "camera" or keys.lookup(a.key), a
 
