@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-10
+
 ### Added
 - Bridge: chat messages to the riders nearby over the Companion link (`CompanionLink.chat()`,
   `BridgeRunner.send_chat()`), as Sauce for Zwift sends them: `SOCIAL_PLAYER_ACTION` with a
@@ -171,6 +173,7 @@ First release.
 - Edge with touch: the workout hint says "Hold to skip" instead of "hold DOWN: skip".
 
 [Unreleased]: https://github.com/freiversum/wristpilot/compare/v0.4.0...HEAD
+[0.5.0]: https://github.com/freiversum/wristpilot/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/freiversum/wristpilot/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/freiversum/wristpilot/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/freiversum/wristpilot/compare/v0.1.1...v0.2.0
