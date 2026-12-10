@@ -129,6 +129,12 @@ Support: https://github.com/freiversum/wristpilot/issues
 
 ## What's new
 
+1.0.3 (2026-12-10):
+
+EN: New optional Dictate tile (microphone) on the Actions page: it starts the voice chat of Tretlager 0.16.0, which sends a spoken sentence to the riders nearby. Off by default; switch it on in the settings menu under "Dictate tile".
+
+DE: Neue Kachel Diktieren (Mikrofon) auf der Aktionsseite, wahlweise: Sie startet den Sprachchat von Tretlager 0.16.0, der einen gesprochenen Satz an die Fahrer in der Nähe schickt. Ab Werk aus; einschalten im Einstellungsmenü unter „Diktat-Kachel“.
+
 1.0.1 (beta, 2026-11-25):
 
 EN: New name: ZWindoor is now Wristpilot. "Exit app" is now the first item of the settings menu (hold UP); on the fēnix 7 Pro with firmware 27.x holding BACK opens the system app switcher instead of exiting.
