@@ -23,6 +23,11 @@ All notable changes to this project are documented in this file. The format is b
   `BridgeRunner.set_steering_loopback()` switches it at runtime and announces a running Sterzo
   again.
 
+### Fixed
+- Bridge (BlueZ): stopping the GATT service disconnects the watches that used it. The watch is
+  not bonded and gets no "Service Changed", so after a restart of the bridge it kept the old link
+  and its commands went nowhere until the watch app was restarted.
+
 ## [0.4.0] - 2026-11-25
 
 ### Added
