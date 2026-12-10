@@ -172,7 +172,7 @@ First release.
   feedback is now a tone, and the menu item is called "Vibration / tone".
 - Edge with touch: the workout hint says "Hold to skip" instead of "hold DOWN: skip".
 
-[Unreleased]: https://github.com/freiversum/wristpilot/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/freiversum/wristpilot/compare/v0.5.0...HEAD
 [0.5.0]: https://github.com/freiversum/wristpilot/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/freiversum/wristpilot/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/freiversum/wristpilot/compare/v0.2.0...v0.3.0
