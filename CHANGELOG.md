@@ -23,6 +23,11 @@ All notable changes to this project are documented in this file. The format is b
   `BridgeRunner.set_steering_loopback()` switches it at runtime and announces a running Sterzo
   again.
 
+### Changed
+- Bridge (X11): the XTest sink also finds Zwift inside Tretlager's Wine virtual desktop
+  (window title "Zwift - Wine Desktop", `ZWIFT_DESKTOP_TITLE`), which Tretlager uses with two or
+  more monitors.
+
 ### Fixed
 - Bridge (BlueZ): stopping the GATT service disconnects the watches that used it. The watch is
   not bonded and gets no "Service Changed", so after a restart of the bridge it kept the old link
